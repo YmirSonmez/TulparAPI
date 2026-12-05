@@ -1,0 +1,24 @@
+// TulparAPI: the public API of every Tulpar plugin. A build of its own, so the same folder works as a standalone
+// repository (consumers build it, JitPack publishes it) and as a git submodule of TulparCoreMain, which includes it as
+// a composite build: a plugin there names com.tulparmc.api:<module> and Gradle uses the project below.
+rootProject.name = 'TulparAPI'
+
+dependencyResolutionManagement {
+    repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
+    repositories {
+        mavenCentral()
+        maven { name = 'papermc'; url = 'https://repo.papermc.io/repository/maven-public/' }
+    }
+}
+
+// The base module (lookup, shared types) and one module per plugin. A module's project name is its artifact id.
+include 'tulpar-api'
+project(':tulpar-api').projectDir = file('core')
+
+// Every folder here with a build.gradle (except core) is a plugin's API: <folder> -> tulpar-<folder>-api.
+file('.').eachDir { dir ->
+    if (dir.name != 'core' && new File(dir, 'build.gradle').isFile()) {
+        include "tulpar-${dir.name}-api"
+        project(":tulpar-${dir.name}-api").projectDir = dir
+    }
+}

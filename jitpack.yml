@@ -1,0 +1,5 @@
+# JitPack builds the public repository: implementation 'com.github.YmirSonmez.TulparAPI:tulpar-<plugin>-api:<tag>'
+jdk:
+  - openjdk25
+install:
+  - ./gradlew publishToMavenLocal

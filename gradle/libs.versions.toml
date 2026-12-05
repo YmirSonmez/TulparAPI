@@ -1,0 +1,7 @@
+# The only library the API compiles against. It is the Paper version the API was built and tested with; keep it equal to
+# TulparCoreMain's gradle/libs.versions.toml (docs/guide/public-api.md).
+[versions]
+paper = "26.3.build.227-stable"
+
+[libraries]
+paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }

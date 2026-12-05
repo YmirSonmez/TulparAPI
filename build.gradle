@@ -1,0 +1,52 @@
+// What every API module shares: Java 25, Paper API at compile time only, sources and javadoc jars, Maven publishing.
+// An API module carries interfaces, records, enums and Bukkit events - no implementation and no other dependency.
+subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'maven-publish'
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(25)
+        }
+        withSourcesJar()
+        withJavadocJar()
+    }
+
+    dependencies {
+        compileOnlyApi rootProject.extensions.getByType(VersionCatalogsExtension).named('libs').findLibrary('paper-api').get()
+        if (project.name != 'tulpar-api') {
+            api project(':tulpar-api')
+        }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = 25
+        options.compilerArgs += ['-Xlint:all', '-Xlint:-processing', '-Werror']
+    }
+
+    tasks.withType(Javadoc).configureEach {
+        options.encoding = 'UTF-8'
+        options.addBooleanOption('Xdoclint:all,-missing', true)
+        options.addStringOption('Xwerror', '-quiet')
+    }
+
+    publishing {
+        publications {
+            maven(MavenPublication) {
+                from components.java
+                pom {
+                    name = project.name
+                    description = project.description
+                    url = 'https://github.com/YmirSonmez/TulparAPI'
+                    licenses {
+                        license {
+                            name = 'MIT License'
+                            url = 'https://opensource.org/licenses/MIT'
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
