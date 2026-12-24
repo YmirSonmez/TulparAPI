@@ -1,4 +1,4 @@
-package com.tulparmc.api.allpvp;
+package com.tulparmc.api.uxmpvp;
 
 /**
  * A player's PvP totals, as they were when you asked for them.

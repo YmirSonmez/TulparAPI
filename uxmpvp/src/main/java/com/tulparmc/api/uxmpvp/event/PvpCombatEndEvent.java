@@ -1,6 +1,6 @@
-package com.tulparmc.api.allpvp.event;
+package com.tulparmc.api.uxmpvp.event;
 
-import com.tulparmc.api.allpvp.CombatEndReason;
+import com.tulparmc.api.uxmpvp.CombatEndReason;
 import org.bukkit.Bukkit;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
@@ -10,7 +10,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * A player's combat tag ended. {@code AllPvpApi.inCombat} already reports them as out of combat.
+ * A player's combat tag ended. {@code UxmPvpApi.inCombat} already reports them as out of combat.
  *
  * <p>Fired on the server thread (the region thread of the player on Folia).
  */

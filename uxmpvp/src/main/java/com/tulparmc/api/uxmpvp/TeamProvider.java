@@ -1,4 +1,4 @@
-package com.tulparmc.api.allpvp;
+package com.tulparmc.api.uxmpvp;
 
 import org.bukkit.entity.Player;
 
@@ -6,18 +6,18 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Connects a team plugin to AllPvpCore: it tells AllPvpCore who is on whose team, so teammates (and optionally allies)
+ * Connects a team plugin to uxmPVPCore: it tells uxmPVPCore who is on whose team, so teammates (and optionally allies)
  * do not count as kills, drop heads or glow as enemies. Register one with
- * {@link AllPvpApi#registerTeamProvider(org.bukkit.plugin.Plugin, TeamProvider, int)}.
+ * {@link UxmPvpApi#registerTeamProvider(org.bukkit.plugin.Plugin, TeamProvider, int)}.
  *
- * <p>AllPvpCore calls a provider often (every hit, from the server thread, sometimes from another thread), so answer
+ * <p>uxmPVPCore calls a provider often (every hit, from the server thread, sometimes from another thread), so answer
  * from memory and never block on a database or the network.
  */
 public interface TeamProvider {
 
     /**
      * The provider's id: lower case, unique among providers and stable across restarts, because the server owner writes
-     * it in AllPvpCore's {@code provider} setting to choose this provider.
+     * it in uxmPVPCore's {@code provider} setting to choose this provider.
      */
     String id();
 
@@ -28,7 +28,7 @@ public interface TeamProvider {
 
     /**
      * Whether the provider can answer right now (its plugin is enabled and loaded). An unavailable provider is skipped
-     * when AllPvpCore picks the active one. True by default.
+     * when uxmPVPCore picks the active one. True by default.
      */
     default boolean available() {
         return true;

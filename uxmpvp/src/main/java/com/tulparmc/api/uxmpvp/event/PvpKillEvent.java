@@ -1,6 +1,6 @@
-package com.tulparmc.api.allpvp.event;
+package com.tulparmc.api.uxmpvp.event;
 
-import com.tulparmc.api.allpvp.CombatEndReason;
+import com.tulparmc.api.uxmpvp.CombatEndReason;
 import org.bukkit.Bukkit;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
@@ -12,7 +12,7 @@ import java.util.UUID;
 /**
  * A kill was counted in the statistics: a tagged player died to another player. Not fired when the kill did not count
  * (the two are teammates or allies and the settings block it, another plugin cancelled the statistics, or the player
- * killed themselves). {@code AllPvpApi.stats} already includes the kill.
+ * killed themselves). {@code UxmPvpApi.stats} already includes the kill.
  *
  * <p>Fired on the server thread (the region thread of the victim on Folia).
  */

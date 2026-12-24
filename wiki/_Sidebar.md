@@ -27,4 +27,4 @@
 - [Cosmetic](Cosmetic-API)
 - [Spawner](Spawner-API)
 - [Farmer](Farmer-API)
-- [AllPvp](AllPvp-API)
+- [uxmPVPCore](UxmPvp-API)

@@ -1,4 +1,4 @@
-package com.tulparmc.api.allpvp;
+package com.tulparmc.api.uxmpvp;
 
 import java.util.Objects;
 import java.util.Optional;

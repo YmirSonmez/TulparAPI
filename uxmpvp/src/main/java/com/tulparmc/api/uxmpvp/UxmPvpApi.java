@@ -1,4 +1,4 @@
-package com.tulparmc.api.allpvp;
+package com.tulparmc.api.uxmpvp;
 
 import com.tulparmc.api.TulparApi;
 import org.bukkit.entity.Player;
@@ -9,22 +9,22 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * AllPvpCore: PvP statistics, combat tags and team integration. The place to plug in a team plugin AllPvpCore does not
+ * uxmPVPCore: PvP statistics, combat tags and team integration. The place to plug in a team plugin uxmPVPCore does not
  * know ({@link #registerTeamProvider}).
  *
- * <p>Reads come from AllPvpCore's memory, never the database, so they are cheap and can be called from any thread. A
+ * <p>Reads come from uxmPVPCore's memory, never the database, so they are cheap and can be called from any thread. A
  * player's statistics are loaded while they are online and dropped some time after they leave, so an offline player
  * may get an empty answer. Combat tags and kills are announced by the events in
- * {@link com.tulparmc.api.allpvp.event}.
+ * {@link com.tulparmc.api.uxmpvp.event}.
  *
  * <pre>{@code
- * AllPvpApi.find().flatMap(pvp -> pvp.stats(player.getUniqueId()))
+ * UxmPvpApi.find().flatMap(pvp -> pvp.stats(player.getUniqueId()))
  *         .ifPresent(stats -> player.sendMessage("Kills: " + stats.kills()));
  * }</pre>
  *
  * <h2>Team providers</h2>
- * <p>Several providers can be registered at once (AllPvpCore's own TulparClan and BetterTeams support are two of
- * them, with priorities {@code 0} and {@code -1}). The setting {@code provider} in AllPvpCore's
+ * <p>Several providers can be registered at once (uxmPVPCore's own TulparClan and BetterTeams support are two of
+ * them, with priorities {@code 0} and {@code -1}). The setting {@code provider} in uxmPVPCore's
  * {@code configs/TeamIntegration.yml} decides which one answers:
  * <ul>
  *   <li>{@code auto} (default): the <em>available</em> provider with the highest priority; on equal priority the one
@@ -36,28 +36,28 @@ import java.util.UUID;
  * </ul>
  * Only one provider answers at a time; providers are never combined.
  */
-public interface AllPvpApi {
+public interface UxmPvpApi {
 
-    /** The API, or empty when AllPvpCore is not enabled. */
-    static Optional<AllPvpApi> find() {
-        return TulparApi.find(AllPvpApi.class);
+    /** The API, or empty when uxmPVPCore is not enabled. */
+    static Optional<UxmPvpApi> find() {
+        return TulparApi.find(UxmPvpApi.class);
     }
 
     /**
      * The API.
      *
-     * @throws com.tulparmc.api.ApiUnavailableException when AllPvpCore is not enabled
+     * @throws com.tulparmc.api.ApiUnavailableException when uxmPVPCore is not enabled
      */
-    static AllPvpApi get() {
-        return TulparApi.get(AllPvpApi.class);
+    static UxmPvpApi get() {
+        return TulparApi.get(UxmPvpApi.class);
     }
 
     // ==================== Teams ====================
 
     /**
      * Registers a team provider. It is removed again when {@code owner} is disabled, or by
-     * {@link #unregisterTeamProvider(TeamProvider)}. Registering works before and after AllPvpCore's team integration
-     * module starts, and survives {@code /allpvp reload}.
+     * {@link #unregisterTeamProvider(TeamProvider)}. Registering works before and after uxmPVPCore's team integration
+     * module starts, and survives {@code /pvpcore reload}.
      *
      * @param owner    your plugin
      * @param provider the provider

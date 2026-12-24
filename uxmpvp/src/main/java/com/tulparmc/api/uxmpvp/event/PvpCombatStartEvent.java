@@ -1,4 +1,4 @@
-package com.tulparmc.api.allpvp.event;
+package com.tulparmc.api.uxmpvp.event;
 
 import org.bukkit.Bukkit;
 import org.bukkit.event.Event;
@@ -10,7 +10,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * A player got a combat tag: they were hit (or hit someone) and are now in combat. {@code AllPvpApi.inCombat} already
+ * A player got a combat tag: they were hit (or hit someone) and are now in combat. {@code UxmPvpApi.inCombat} already
  * reports it.
  *
  * <p>Fired on the server thread (the region thread of the tagged player on Folia).

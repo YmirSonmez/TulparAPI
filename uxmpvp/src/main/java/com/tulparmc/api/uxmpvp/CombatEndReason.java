@@ -1,4 +1,4 @@
-package com.tulparmc.api.allpvp;
+package com.tulparmc.api.uxmpvp;
 
 /** Why a combat tag ended. */
 public enum CombatEndReason {

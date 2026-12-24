@@ -1,34 +1,34 @@
-# AllPvp API
+# uxmPVPCore API
 
-AllPvpCore's PvP side: a place to plug in **your own team plugin** (team providers), each player's PvP statistics, the
+uxmPVPCore's PvP side: a place to plug in **your own team plugin** (team providers), each player's PvP statistics, the
 combat tag state, and events when combat starts, ends and a kill is counted.
 
-AllPvpCore is not part of the Tulpar bundle (TulparBootstrap): its jar carries these API classes itself, so the server
-only needs AllPvpCore. Never shade the API into your own jar.
+uxmPVPCore is not part of the Tulpar bundle (TulparBootstrap): its jar carries these API classes itself, so the server
+only needs uxmPVPCore. Never shade the API into your own jar.
 
 ## Dependency
 
 ```groovy
-compileOnly 'com.github.YmirSonmez.TulparAPI:tulpar-allpvp-api:1.1.0'
+compileOnly 'com.github.YmirSonmez.TulparAPI:tulpar-uxmpvp-api:1.2.0'
 ```
 
 ```yaml
-depend: [AllPvpCore]        # or softdepend, when your plugin also works without it
+depend: [uxmPVPCore]        # or softdepend, when your plugin also works without it
 ```
 
 ## Getting the API
 
 ```java
-AllPvpApi.find().ifPresent(pvp -> ...);   // optional
-AllPvpApi pvp = AllPvpApi.get();          // required: throws ApiUnavailableException
+UxmPvpApi.find().ifPresent(pvp -> ...);   // optional
+UxmPvpApi pvp = UxmPvpApi.get();          // required: throws ApiUnavailableException
 ```
 
-Package `com.tulparmc.api.allpvp`, events in `com.tulparmc.api.allpvp.event`. Look the API up when you use it; do not
+Package `com.tulparmc.api.uxmpvp`, events in `com.tulparmc.api.uxmpvp.event`. Look the API up when you use it; do not
 keep it in a field.
 
 ## Methods
 
-Reads come from AllPvpCore's memory: cheap, callable from any thread. A player's statistics are loaded while they are
+Reads come from uxmPVPCore's memory: cheap, callable from any thread. A player's statistics are loaded while they are
 online and dropped some time after they leave, so an offline player may get an empty answer.
 
 | Method | Returns | Notes |
@@ -44,8 +44,8 @@ online and dropped some time after they leave, so an offline player may get an e
 
 ## Team providers
 
-A `TeamProvider` tells AllPvpCore who is on whose team. AllPvpCore uses it so teammates (and optionally allies) are
-not counted as kills, do not drop heads, and do not glow as enemies while in combat. AllPvpCore already ships providers
+A `TeamProvider` tells uxmPVPCore who is on whose team. uxmPVPCore uses it so teammates (and optionally allies) are
+not counted as kills, do not drop heads, and do not glow as enemies while in combat. uxmPVPCore already ships providers
 for **TulparClan** (id `tulparclan`, priority `0`) and **BetterTeams** (id `betterteams`, priority `-1`); yours sits
 next to them.
 
@@ -58,11 +58,11 @@ next to them.
 | `teamOf(UUID playerId)` | `Optional<TeamInfo>` | The player's team |
 | `hasTeam(UUID playerId)` | `boolean` | `teamOf(...).isPresent()` by default |
 
-AllPvpCore calls a provider on every hit, so answer from memory and never block on a database or the network.
+uxmPVPCore calls a provider on every hit, so answer from memory and never block on a database or the network.
 
 ### Which provider answers
 
-Only one provider answers at a time; they are never combined. The `provider` setting in AllPvpCore's
+Only one provider answers at a time; they are never combined. The `provider` setting in uxmPVPCore's
 `configs/TeamIntegration.yml` decides:
 
 | Setting | Result |
@@ -71,7 +71,7 @@ Only one provider answers at a time; they are never combined. The `provider` set
 | a provider id (`mycoolteams`, `tulparclan`, `betterteams`) | Exactly that provider, whatever its priority; no team integration while it is missing or unavailable |
 | `none` | Team integration is off |
 
-Providers can be registered before or after AllPvpCore finishes starting, and they survive `/allpvp reload`. The
+Providers can be registered before or after uxmPVPCore finishes starting, and they survive `/pvpcore reload`. The
 other settings in that file (`blockSameTeamStatistics`, `blockAllyStatistics`, `blockSameTeamHeadDrop`, ...) apply to
 whichever provider answers.
 
@@ -138,11 +138,11 @@ public final class MyTeamsPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        AllPvpApi.find().ifPresent(pvp ->
+        UxmPvpApi.find().ifPresent(pvp ->
                 // priority 10: beats the built-in TulparClan (0) and BetterTeams (-1) providers in "auto" mode
                 pvp.registerTeamProvider(this, new MyTeamProvider(teams), 10));
     }
-    // no onDisable work: AllPvpCore removes the provider when this plugin disables
+    // no onDisable work: uxmPVPCore removes the provider when this plugin disables
 }
 
 final class MyTeamProvider implements TeamProvider {
@@ -184,7 +184,7 @@ With `provider: auto` (the default) nothing else is needed. To force it, set `pr
 **Read statistics**
 
 ```java
-String kdr = AllPvpApi.find()
+String kdr = UxmPvpApi.find()
         .flatMap(pvp -> pvp.stats(player.getUniqueId()))
         .map(stats -> String.format("%.2f", stats.kdr()))
         .orElse("-");
@@ -193,7 +193,7 @@ String kdr = AllPvpApi.find()
 **Is the player in combat?**
 
 ```java
-AllPvpApi.find().flatMap(pvp -> pvp.combat(player.getUniqueId())).ifPresent(combat ->
+UxmPvpApi.find().flatMap(pvp -> pvp.combat(player.getUniqueId())).ifPresent(combat ->
         player.sendMessage("In combat for " + combat.remainingMillis() / 1000 + " more seconds"));
 ```
 

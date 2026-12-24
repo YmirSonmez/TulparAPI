@@ -1,4 +1,4 @@
-package com.tulparmc.api.allpvp;
+package com.tulparmc.api.uxmpvp;
 
 /** How two players stand to each other, as the active {@link TeamProvider} sees it. */
 public enum TeamRelation {
