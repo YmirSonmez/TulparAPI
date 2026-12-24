@@ -1,6 +1,6 @@
 # TulparAPI
 
-The public API of the Tulpar plugins (Paper 26.3, Java 25). Each Tulpar plugin offers a small, stable API module:
+The public API of the Tulpar plugins (Paper 26.3 – 26.4, Java 25). Each Tulpar plugin offers a small, stable API module:
 interfaces to read and change its state, immutable values, and Bukkit events.
 
 - New here? Read [Getting Started](Getting-Started).

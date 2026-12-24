@@ -19,6 +19,8 @@ dependencies {
 }
 ```
 
+The API is built against Paper 26.3 (the lower bound) and also compile-checked against 26.4. Use `api-version: '26.3'` in your `plugin.yml`: it is the lower bound, and the plugin loads on 26.4 as well.
+
 **Maven**
 
 ```xml

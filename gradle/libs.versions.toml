@@ -2,6 +2,9 @@
 # TulparCoreMain's gradle/libs.versions.toml (docs/guide/public-api.md).
 [versions]
 paper = "26.3.build.227-stable"
+# Next line, compiled against by compatCheck only. Move to the -stable build once 26.4 has one.
+paper-next = "26.4.1.build.90-beta"
 
 [libraries]
 paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
+paper-api-next = { module = "io.papermc.paper:paper-api", version.ref = "paper-next" }

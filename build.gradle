@@ -25,6 +25,22 @@ subprojects {
         options.compilerArgs += ['-Xlint:all', '-Xlint:-processing', '-Werror']
     }
 
+    // Paper 26.3 is the build; compatCheck compiles the main sources once more against 26.4 (output is never packaged).
+    def libs = rootProject.extensions.getByType(VersionCatalogsExtension).named('libs')
+    def paperNext = configurations.detachedConfiguration(dependencies.create(libs.findLibrary('paper-api-next').get().get()))
+    def compat = tasks.register('compatCheck', JavaCompile) {
+        group = 'verification'
+        description = 'Compiles the main sources against the next Paper API line (26.4).'
+        source = sourceSets.main.java
+        classpath = paperNext + sourceSets.main.compileClasspath.filter { !it.name.startsWith('paper-api-') }
+        destinationDirectory = layout.buildDirectory.dir('compat-classes')
+        options.encoding = 'UTF-8'
+        options.release = 25
+        options.compilerArgs += ['-Xlint:all', '-Xlint:-processing', '-Werror']
+        javaCompiler = javaToolchains.compilerFor { languageVersion = JavaLanguageVersion.of(25) }
+    }
+    tasks.named('check') { dependsOn compat }
+
     tasks.withType(Javadoc).configureEach {
         options.encoding = 'UTF-8'
         options.addBooleanOption('Xdoclint:all,-missing', true)
