@@ -31,6 +31,7 @@ interfaces to read and change its state, immutable values, and Bukkit events.
 | [TulparCosmetic](Cosmetic-API) | `tulpar-cosmetic-api` | Cosmetic slots, the cosmetics a player owns and has equipped, and cosmetic events |
 | [TulparSpawner](Spawner-API) | `tulpar-spawner-api` | Spawner blocks (position, owner, stacked types and size) and spawner events |
 | [TulparFarmer](Farmer-API) | `tulpar-farmer-api` | Claim farmers (owner, claim, members), their stored products and levels, and farmer events |
+| [AllPvpCore](AllPvp-API) | `tulpar-allpvp-api` | Plug in your own team plugin (team providers), PvP statistics, combat tag state and combat start, end and kill events |
 
 ## Common base
 

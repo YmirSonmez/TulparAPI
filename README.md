@@ -1,7 +1,7 @@
 # TulparAPI
 
 The public API of the Tulpar plugins for Paper. Hook into clans, punishments, duels, shops and the other Tulpar
-plugins from your own plugin, without depending on their internals.
+plugins (and plug your own team plugin into AllPvpCore) from your own plugin, without depending on their internals.
 
 - **Java 25, Paper 26.3 – 26.4**
 - One small module per plugin (`tulpar-<plugin>-api`); interfaces, records and Bukkit events only
